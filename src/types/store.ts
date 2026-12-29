@@ -50,12 +50,14 @@ export interface CartItem {
   productName: string;
   image: string;
   variantCode: VariantCode;
-  variantLabel: string;
+  variantLabel: string; // tek fiyatlı üründe boş
   unitPrice: number;
   quantity: number;
 }
 
 export type DeliveryMethod = 'courier' | 'pickup';
+
+export type PaymentMethod = 'card' | 'transfer';
 
 export type DeliveryDayOption = 'today' | 'tomorrow' | 'custom';
 
@@ -89,6 +91,16 @@ export interface OrderFormState {
   recipientPhone: string;
   address: string;
   cardNote: string;
+  senderName: string;
+  anonymousSender: boolean;
+  invoiceName: string;
+  invoiceEmail: string;
+  invoicePhone: string;
+  corporateInvoice: boolean;
+  companyName: string;
+  taxOffice: string;
+  taxNumber: string;
+  paymentMethod: PaymentMethod;
 }
 
 export interface OrderValidationErrors {
@@ -99,6 +111,12 @@ export interface OrderValidationErrors {
   recipientName?: string;
   recipientPhone?: string;
   address?: string;
+  invoiceName?: string;
+  invoiceEmail?: string;
+  invoicePhone?: string;
+  companyName?: string;
+  taxOffice?: string;
+  taxNumber?: string;
 }
 
 export interface StoreSettings {
@@ -152,6 +170,9 @@ export interface ConfirmedOrder {
   recipientPhone: string;
   address: string;
   cardNote: string;
+  senderLabel: string;
+  paymentLabel: string;
+  invoiceLabel: string;
   summaryText: string;
   whatsappUrl: string;
 }

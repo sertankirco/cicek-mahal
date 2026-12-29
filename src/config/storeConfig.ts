@@ -19,6 +19,15 @@ export const STORE_CONFIG = {
   workingHours: 'Her gün 09:00 – 20:30',
   cardNoteMaxLength: 180,
   /**
+   * Havale/EFT hesabı. IBAN boşken ödeme adımında "hesap bilgileri WhatsApp'tan gönderilir" yazar;
+   * doldurulunca IBAN ve kopyalama düğmesi görünür.
+   */
+  bankTransfer: { accountHolder: '', bankName: '', iban: '' } as {
+    accountHolder: string;
+    bankName: string;
+    iban: string;
+  },
+  /**
    * Opsiyonel: Belirli bir tutar üzeri ücretsiz kurye kampanyası tanımlamak için
    * null yerine sayısal tutar (örn. 3500) verebilirsiniz.
    */

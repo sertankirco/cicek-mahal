@@ -31,6 +31,17 @@ src/
 └── components/             # Modüler vitrin, sepet çekmecesi, form ve özet modal bileşenleri
 ```
 
+## Vitrin Görünümü
+
+Ziyaretçinin gördüğü sahne `src/vitrin/` içindedir: logo girişi, salıncak raflar, gündüz/akşam, ürün penceresi, fanus kurma.
+
+- `Vitrin.tsx` — React ile sahne arasındaki köprü (ürünler, ayarlar, sepet).
+- `motor.js` — sahnenin kendisi; kütüphane kullanmaz.
+- `katalog.ts` — raftaki arka plansız görseller, bölüm renkleri, açılış ve hediye listeleri. Ad, fiyat, ölçü ve fotoğraflar burada değil, `src/data/products.ts` ve yönetim panelindedir.
+- `public/vitrin/` — arka plansız görseller ve logo.
+
+Panelden eklenen ya da ana fotoğrafı değiştirilen ürün, rafta çerçeveli fotoğraf olarak görünür. Yönetim paneli: sayfa sonundaki bağlantı veya `/#admin`.
+
 ## Kurulum ve Çalıştırma
 
 ```bash
@@ -50,4 +61,10 @@ npm run preview
 1. Projeyi bir GitHub reposuna gönderin.
 2. Vercel hesabınızda **Add New Project** ile GitHub reposunu içe aktarın (Vite otomatik algılanır, `vercel.json` hazırdır).
 3. İsteğe bağlı olarak Vercel Environment Variables bölümüne `VITE_WHATSAPP_PHONE` (örnek: `905321234567`) ekleyin.
-4. **Deploy** butonuna tıklayın.
+4. Kartla ödeme (Tosla İşim Sanal POS) için şu değişkenleri ekleyin; değerler Tosla İşim panelinde *İşyeri Bilgileri → API Bilgileri* bölümündedir ve asla koda ya da GitHub'a yazılmaz:
+   - `TOSLA_CLIENT_ID`, `TOSLA_API_USER`, `TOSLA_API_PASS`
+   - `TOSLA_ORTAM`: gerçek ödeme için `canli`; yazılmazsa Tosla'nın deneme ortamı kullanılır
+   - `SITE_URL` (isteğe bağlı): sitenin tam adresi, örn. `https://ornek.com`
+
+   Ödenecek tutar `src/data/products.ts` ve `src/config/delivery.ts` dosyalarından hesaplanır; yönetim panelinde yapılan fiyat değişikliği bu dosyalara da işlenmelidir.
+5. **Deploy** butonuna tıklayın.

@@ -10,7 +10,7 @@ import {
 } from 'react';
 import type { CartItem, Product, ProductVariant } from '../types/store';
 
-const STORAGE_KEY = 'vera-botanik-cart-v1';
+const STORAGE_KEY = 'vera-botanik-cart-v3';
 
 interface CartState {
   items: CartItem[];
@@ -55,7 +55,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
         productName: product.name,
         image: product.image,
         variantCode: variant.code,
-        variantLabel: variant.label,
+        variantLabel: product.variants.length > 1 ? variant.label : '',
         unitPrice: variant.price,
         quantity: 1,
       };

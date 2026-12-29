@@ -84,6 +84,24 @@ export function validateOrder(
     errors.address = 'Lütfen mahalle, sokak, bina ve daire bilgisiyle açık adres girin.';
   }
 
+  if (form.invoiceName.trim().length < 2) {
+    errors.invoiceName = 'Lütfen fatura kesilecek kişinin adını ve soyadını girin.';
+  }
+  if (!/^\S+@\S+\.\S+$/.test(form.invoiceEmail.trim())) {
+    errors.invoiceEmail = 'Lütfen geçerli bir e-posta adresi girin.';
+  }
+  if (normalizePhoneDigits(form.invoicePhone).length < 10) {
+    errors.invoicePhone = 'Lütfen geçerli bir telefon numarası girin (en az 10 hane).';
+  }
+  if (form.corporateInvoice) {
+    if (form.companyName.trim().length < 2) errors.companyName = 'Lütfen firma unvanını girin.';
+    if (form.taxOffice.trim().length < 2) errors.taxOffice = 'Lütfen vergi dairesini girin.';
+    // Şahıs firmalarında 11 haneli T.C. kimlik numarası kullanılır
+    if (!/^\d{10,11}$/.test(form.taxNumber.trim())) {
+      errors.taxNumber = 'Vergi numarası 10 ya da 11 haneli olmalı.';
+    }
+  }
+
   return errors;
 }
 
@@ -94,6 +112,7 @@ export function buildConfirmedOrder(
     districts?: DistrictOption[];
     timeSlots?: TimeSlotOption[];
     settings?: StoreSettings;
+    paymentRef?: string;
   },
 ): ConfirmedOrder {
   const districts = options?.districts ?? DELIVERY_DISTRICTS;
@@ -122,7 +141,7 @@ export function buildConfirmedOrder(
   const productLines = items
     .map(
       (item, index) =>
-        `${index + 1}. ${item.productName} (${item.variantLabel}) x${item.quantity} — ${formatCurrency(
+        `${index + 1}. ${item.productName}${item.variantLabel ? ` (${item.variantLabel})` : ''} x${item.quantity} — ${formatCurrency(
           item.unitPrice * item.quantity,
         )}`,
     )
@@ -136,6 +155,17 @@ export function buildConfirmedOrder(
   const cardNoteBlock = form.cardNote.trim()
     ? `"${form.cardNote.trim()}"`
     : 'Kart notu eklenmedi';
+
+  const senderLabel = form.anonymousSender ? 'İsimsiz gönderilecek' : form.senderName.trim();
+  const paymentLabel = form.paymentMethod === 'card' ? `Kredi Kartı, ödendi (Tosla no: ${options?.paymentRef})` : 'Havale/EFT';
+  const invoiceLabel = [
+    form.invoiceName.trim(),
+    form.invoiceEmail.trim(),
+    form.invoicePhone.trim(),
+    ...(form.corporateInvoice
+      ? [form.companyName.trim(), `${form.taxOffice.trim()} VD`, form.taxNumber.trim()]
+      : []),
+  ].join(' · ');
 
   const summaryLines = [
     `🌸 *${settings.brandName} — Yeni Sipariş Özeti*`,
@@ -156,11 +186,16 @@ export function buildConfirmedOrder(
     ``,
     `*Hediye Kart Notu:*`,
     cardNoteBlock,
+    ...(senderLabel ? [`Gönderen: ${senderLabel}`] : []),
+    ``,
+    `*Fatura Bilgileri:*`,
+    invoiceLabel,
     ``,
     `*Ödeme Özeti:*`,
     `Ürünler Ara Toplam: ${formatCurrency(subtotal)}`,
     `Kurye Ücreti: ${courierFee === 0 ? 'Ücretsiz' : formatCurrency(courierFee)}`,
     `*Genel Toplam: ${formatCurrency(total)}*`,
+    `Ödeme Yöntemi: ${paymentLabel}`,
   ];
 
   const summaryText = summaryLines.join('\n');
@@ -182,6 +217,9 @@ export function buildConfirmedOrder(
     recipientPhone: form.recipientPhone.trim(),
     address: form.deliveryMethod === 'courier' ? form.address.trim() : settings.pickupAddress,
     cardNote: form.cardNote.trim(),
+    senderLabel,
+    paymentLabel,
+    invoiceLabel,
     summaryText,
     whatsappUrl,
   };

@@ -26,7 +26,7 @@ import type {
 } from '../types/store';
 
 const STORAGE_KEYS = {
-  products: 'cicek-mahal-products-v4',
+  products: 'cicek-mahal-products-v27',
   districts: 'cicek-mahal-districts-v2',
   timeSlots: 'cicek-mahal-timeslots-v2',
   settings: 'cicek-mahal-settings-v2',
@@ -198,13 +198,17 @@ export function StoreDataProvider({ children }: { children: ReactNode }) {
       deliveryDateLabel: order.deliveryDateLabel,
       timeSlotLabel: order.timeSlotLabel,
       itemsSummary: order.items
-        .map((item) => `${item.productName} (${item.variantLabel}) x${item.quantity}`)
+        .map((item) => `${item.productName}${item.variantLabel ? ` (${item.variantLabel})` : ''} x${item.quantity}`)
         .join(', '),
       subtotal: order.subtotal,
       courierFee: order.courierFee,
       total: order.total,
       cardNote: order.cardNote,
-      internalNote: '',
+      internalNote: [
+        `Ödeme: ${order.paymentLabel}`,
+        `Fatura: ${order.invoiceLabel}`,
+        ...(order.senderLabel ? [`Gönderen: ${order.senderLabel}`] : []),
+      ].join('\n'),
     };
     setCustomers((prev) => [record, ...prev]);
   }, []);

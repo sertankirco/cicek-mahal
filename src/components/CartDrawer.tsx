@@ -13,14 +13,22 @@ import {
   calculateCourierFee,
   validateOrder,
 } from '../utils/orderSummary';
+import { loadPending, savePending, startCardPayment, type PaymentResult } from '../utils/payment';
 import { CartItemRow } from './CartItemRow';
 import { CheckoutForm } from './CheckoutForm';
+import { CheckoutPage, type CheckoutStep } from './CheckoutPage';
+
+/** Çekmecede (ilk adımda) doldurulan alanlar; kalanlar Sipariş Bilgileri adımında sorulur. */
+const DRAWER_FIELDS: (keyof OrderValidationErrors)[] = ['cart', 'districtId', 'customDate', 'timeSlotId'];
 
 interface CartDrawerProps {
   onOrderConfirmed: (order: ConfirmedOrder) => void;
+  /** Tosla'dan dönen ödemenin durumu */
+  paymentReturn: PaymentResult | 'soruluyor' | null;
+  onRecheckPayment: () => void;
 }
 
-export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
+export function CartDrawer({ onOrderConfirmed, paymentReturn, onRecheckPayment }: CartDrawerProps) {
   const {
     items,
     totalQuantity,
@@ -43,12 +51,29 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
     recipientPhone: '',
     address: '',
     cardNote: '',
+    senderName: '',
+    anonymousSender: false,
+    invoiceName: '',
+    invoiceEmail: '',
+    invoicePhone: '',
+    corporateInvoice: false,
+    companyName: '',
+    taxOffice: '',
+    taxNumber: '',
+    paymentMethod: 'transfer',
+    ...loadPending()?.form,
   }));
+  const [step, setStep] = useState<'cart' | CheckoutStep>('cart');
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
   const [errors, setErrors] = useState<OrderValidationErrors>({});
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!isDrawerOpen) return;
+    if (!isDrawerOpen) {
+      setStep('cart');
+      return;
+    }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closeDrawer();
@@ -62,6 +87,17 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isDrawerOpen, closeDrawer]);
+
+  useEffect(() => {
+    if (paymentReturn) setStep('payment');
+  }, [paymentReturn]);
+
+  // Tosla sayfasından tarayıcının geri tuşuyla dönülürse düğme kilitli kalmasın
+  useEffect(() => {
+    const onPageShow = () => setPaying(false);
+    window.addEventListener('pageshow', onPageShow);
+    return () => window.removeEventListener('pageshow', onPageShow);
+  }, []);
 
   const courierFee = useMemo(
     () =>
@@ -96,13 +132,47 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
     }
   };
 
-  const handleConfirmOrder = (event: React.FormEvent) => {
+  const handleDrawerSubmit = (event: React.FormEvent) => {
     event.preventDefault();
+    const drawerErrors = Object.fromEntries(
+      Object.entries(validateOrder(items, form)).filter(([field]) =>
+        DRAWER_FIELDS.includes(field as keyof OrderValidationErrors),
+      ),
+    ) as OrderValidationErrors;
+    setErrors(drawerErrors);
+
+    if (Object.keys(drawerErrors).length > 0) {
+      scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    setStep('info');
+  };
+
+  const handleCheckoutNext = async () => {
     const validationErrors = validateOrder(items, form);
     setErrors(validationErrors);
-
     if (Object.keys(validationErrors).length > 0) {
-      scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+      const inDrawer = DRAWER_FIELDS.some((field) => validationErrors[field]);
+      setStep(inDrawer ? 'cart' : 'info');
+      return;
+    }
+    if (step === 'info') {
+      setStep('payment');
+      return;
+    }
+
+    if (form.paymentMethod === 'card') {
+      setPaying(true);
+      setPayError(null);
+      try {
+        const { ref, url } = await startCardPayment(items, form, grandTotal);
+        const order = buildConfirmedOrder(items, form, { districts, timeSlots, settings, paymentRef: ref });
+        savePending({ ref, form, order });
+        window.location.assign(url);
+      } catch (error) {
+        setPaying(false);
+        setPayError(error instanceof Error ? error.message : 'Ödeme sayfası açılamadı.');
+      }
       return;
     }
 
@@ -116,11 +186,32 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
 
   if (!isDrawerOpen) return null;
 
+  if (step !== 'cart') {
+    return (
+      <CheckoutPage
+        step={step}
+        items={items}
+        form={form}
+        errors={errors}
+        subtotal={subtotal}
+        courierFee={courierFee}
+        onChange={handleFieldChange}
+        paying={paying}
+        payError={payError}
+        paymentReturn={paymentReturn}
+        onRecheckPayment={onRecheckPayment}
+        onNext={() => void handleCheckoutNext()}
+        onBack={() => setStep(step === 'payment' ? 'info' : 'cart')}
+        onEditDelivery={() => setStep('cart')}
+      />
+    );
+  }
+
   const hasErrors = Object.keys(errors).length > 0;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end"
+      className="vitrin-panel fixed inset-0 z-50 flex justify-end"
       role="dialog"
       aria-modal="true"
       aria-label="Sepet ve sipariş çekmecesi"
@@ -133,18 +224,18 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
 
       {/* Çekmece paneli */}
       <form
-        onSubmit={handleConfirmOrder}
+        onSubmit={handleDrawerSubmit}
         noValidate
-        className="relative z-10 flex h-full w-full max-w-lg flex-col bg-[#FAF8F5] shadow-2xl"
+        className="relative z-10 flex h-full w-full max-w-lg flex-col bg-[#F7EFE3] shadow-2xl"
       >
         {/* Başlık */}
-        <div className="flex items-center justify-between border-b border-[#E8E2D9] bg-white px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#E4D6C3] bg-[#FFFBF4] px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EEF3EE] text-[#234233]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F1E6DA] text-[#1E2B24]">
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="font-display text-2xl leading-none font-semibold text-[#1F241F]">
+              <h2 className="font-display text-2xl leading-none font-semibold text-[#1E2B24]">
                 Sepetim & Sipariş
               </h2>
               <p className="mt-0.5 text-xs text-[#646A64]">
@@ -159,7 +250,7 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
             type="button"
             onClick={closeDrawer}
             aria-label="Sepeti kapat"
-            className="cursor-pointer rounded-full p-2 text-[#5E645E] transition-colors hover:bg-[#F3EFE8] hover:text-[#1F241F]"
+            className="cursor-pointer rounded-full p-2 text-[#5E645E] transition-colors hover:bg-[#F1E6DA] hover:text-[#1E2B24]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -170,11 +261,11 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
           {hasErrors && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-2xl border border-[#EBC7C4] bg-[#FDF2F1] p-3.5 text-xs text-[#9C352E]"
+              className="flex items-start gap-2.5 rounded-sm border border-[#EBC7C4] bg-[#FDF2F1] p-3.5 text-xs text-[#9C352E]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <div>
-                <p className="font-bold">Sipariş onaylanmadan önce eksik alanları tamamlayın:</p>
+                <p className="font-semibold">Sipariş onaylanmadan önce eksik alanları tamamlayın:</p>
                 <ul className="mt-1 list-disc space-y-0.5 pl-4">
                   {Object.values(errors).map((message) => (
                     <li key={message}>{message}</li>
@@ -187,23 +278,23 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
           {/* Sepet kalemleri */}
           <section className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold tracking-wider text-[#5E645E] uppercase">
+              <h3 className="text-xs font-semibold tracking-wider text-[#5E645E] uppercase">
                 Sepetteki Ürünler
               </h3>
               {items.length > 0 && (
-                <span className="tabular-nums text-xs font-semibold text-[#234233]">
+                <span className="tabular-nums text-xs font-semibold text-[#1E2B24]">
                   {totalQuantity} adet
                 </span>
               )}
             </div>
 
             {items.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#D6CEC2] bg-white px-5 py-8 text-center">
+              <div className="rounded-sm border border-dashed border-[#D6CEC2] bg-[#FFFBF4] px-5 py-8 text-center">
                 <ShoppingBag
                   className="mx-auto h-8 w-8 text-[#B2AA9D]"
                   aria-hidden="true"
                 />
-                <p className="font-display mt-3 text-xl font-semibold text-[#1F241F]">
+                <p className="font-display mt-3 text-xl font-semibold text-[#1E2B24]">
                   Sepetinizde henüz çiçek yok
                 </p>
                 <p className="mt-1 text-xs text-[#646A64]">
@@ -212,7 +303,7 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
                 <button
                   type="button"
                   onClick={closeDrawer}
-                  className="mt-4 cursor-pointer rounded-full bg-[#234233] px-5 py-2 text-xs font-semibold text-white hover:bg-[#193125]"
+                  className="mt-4 cursor-pointer rounded-sm bg-[#1E2B24] px-5 py-2 text-xs font-semibold text-white hover:bg-[#B3262B]"
                 >
                   Koleksiyona Dön
                 </button>
@@ -232,16 +323,16 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
             )}
           </section>
 
-          {/* Teslimat ve Alıcı Formu */}
+          {/* Teslimat yeri ve saati */}
           <CheckoutForm form={form} errors={errors} onChange={handleFieldChange} />
         </div>
 
         {/* Sabit alt toplam & onay alanı */}
-        <div className="border-t border-[#E8E2D9] bg-white px-5 py-4 shadow-[0_-8px_24px_rgba(31,36,31,0.05)]">
+        <div className="border-t border-[#E4D6C3] bg-[#FFFBF4] px-5 py-4 shadow-[0_-8px_24px_rgba(31,36,31,0.05)]">
           <div className="space-y-1.5 text-sm">
             <div className="flex items-center justify-between text-[#5E645E]">
               <span>Ürünler Ara Toplam</span>
-              <span className="tabular-nums font-medium text-[#1F241F]">
+              <span className="tabular-nums font-medium text-[#1E2B24]">
                 {formatCurrency(subtotal)}
               </span>
             </div>
@@ -254,7 +345,7 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
                     ? `Kurye (${selectedDistrict.name})`
                     : 'Kurye Ücreti'}
               </span>
-              <span className="tabular-nums font-medium text-[#1F241F]">
+              <span className="tabular-nums font-medium text-[#1E2B24]">
                 {form.deliveryMethod === 'pickup'
                   ? 'Ücretsiz'
                   : items.length === 0
@@ -265,9 +356,9 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
               </span>
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#EFEAE2] pt-2 text-base font-bold text-[#1F241F]">
+            <div className="flex items-center justify-between border-t border-[#EFEAE2] pt-2 text-base font-semibold text-[#1E2B24]">
               <span>Genel Toplam</span>
-              <span className="tabular-nums text-lg text-[#234233]">
+              <span className="tabular-nums text-lg text-[#1E2B24]">
                 {formatCurrency(grandTotal)}
               </span>
             </div>
@@ -275,9 +366,9 @@ export function CartDrawer({ onOrderConfirmed }: CartDrawerProps) {
 
           <button
             type="submit"
-            className="mt-3.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#234233] px-5 py-3.5 text-sm font-semibold text-[#FAF8F5] shadow-sm transition-all hover:bg-[#193125] active:scale-[0.99]"
+            className="mt-3.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#1E2B24] px-5 py-3.5 text-sm font-semibold text-[#F7EFE3] shadow-sm transition-all hover:bg-[#B3262B] active:scale-[0.99]"
           >
-            Siparişi Onayla ve Özeti Oluştur
+            Sipariş Ver
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>

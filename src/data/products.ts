@@ -9,22 +9,22 @@ export const PRODUCT_CATEGORIES: CategoryOption[] = [
   {
     id: 'teraryumlar',
     label: 'Teraryumlar',
-    description: 'Mahal Glow, Jade, Aura, Mahal Zen, The Secret Garden, The Secret Forest ve Antoryum fanuslar',
+    description: 'Canlı Teraryum Abajur, Botanik Abajur, Asılı Kokedama Teraryum, Cam Ev, Ahşap Tabanlı Orman Teraryum ve Antoryum fanuslar',
   },
   {
     id: 'bonsai-agaclar',
     label: 'Bonsai & Minyatür Ağaçlar',
-    description: 'Satori ve Harmonie şelale bonsailer, Rodin & Giacometti Ficus, Olea zeytin ve Capri limon ağacı',
+    description: 'Buddha Figürlü ve Taş Şelale bonsailer, Ginseng Ficus, zeytin ve limon ağacı',
   },
   {
     id: 'isikli-peri-mahal',
-    label: 'Abajur & Momo Serisi',
-    description: 'Bloom & Glow canlı bitkili abajur ile kalp LED ışıklı, solmayan güllü Momo Pearl, Peach ve Blush setleri',
+    label: 'Abajur & Peri Mahal',
+    description: 'Canlı bitkili dekoratif abajur ile kalp LED ışıklı, solmayan güllü Peri Mahal setleri',
   },
   {
     id: 'cam-vazo-ozel-bitkiler',
     label: 'Cam Vazo & Özel Bitkiler',
-    description: 'İstanbul Mor Vanda orkide, La Flamme su kültürü Antoryumlar ve Morello kırmızı meyveli Ardisia',
+    description: 'Mor Vanda Orkide, cam vazoda su kültürü Antoryumlar ve Kırmızı Meyveli Ardisia',
   },
 ];
 
@@ -43,7 +43,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'bonsai-buda-selale',
     slug: 'bonsai-buda-selale',
-    name: 'Satori — Buddha Figürlü Şelale Bonsai',
+    name: 'Buddha Figürlü Bonsai — Satori',
     subtitle: '12 Yaş Carmona Taki · Elektrikli Akan Şelale',
     category: 'bonsai-agaclar',
     shortDescription:
@@ -84,15 +84,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '12 yaş · Şelale dahil', price: 3450 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Bonsai besini & bakım kiti', price: 3950 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe hediye sunumu', price: 4450 },
+      { code: 'standart', label: 'Standart', detail: '12 yaş · Şelale dahil', price: 2499 },
     ],
   },
   {
     id: 'bonsai-tas-selale',
     slug: 'bonsai-tas-selale',
-    name: 'Harmonie — Taş Şelale Bonsai',
+    name: 'Bonsai Taş Şelale — Harmonie',
     subtitle: 'Carmona Taki · Kaya Formu & Elektrikli Şelale',
     category: 'bonsai-agaclar',
     shortDescription:
@@ -127,9 +125,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: 'Kaya formu · Şelale dahil', price: 3450 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Bonsai besini & bakım kiti', price: 3950 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe hediye sunumu', price: 4450 },
+      { code: 'standart', label: 'Standart', detail: 'Kaya formu · Şelale dahil', price: 2499 },
     ],
   },
 
@@ -139,7 +135,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'cicek-mahal-teraryum-lamba',
     slug: 'cicek-mahal-teraryum-lamba',
-    name: 'Mahal Glow — Canlı Teraryum Abajur',
+    name: 'Canlı Teraryum Abajur — Mahal Glow',
     subtitle: '36 cm Cam Küre · 51 cm Hasır Abajurlu Ekosistem',
     category: 'teraryumlar',
     shortDescription:
@@ -148,7 +144,7 @@ export const PRODUCTS: Product[] = [
     image: '/products/cicek-mahal-teraryum-lamba/photo-1.jpg',
     images: photoList('cicek-mahal-teraryum-lamba', 4),
     video: '/products/cicek-mahal-teraryum-lamba/video.mp4',
-    imageAlt: 'Çiçek Mahal Teraryum Lamba hasır abajurlu ışıklı cam teraryum',
+    imageAlt: 'Canlı Teraryum Abajur, hasır abajurlu ışıklı cam teraryum',
     sameDayAvailable: true,
     features: [
       'Bir lamba, bir teraryum ve doğadan bir parça hepsi bir arada; gündüz ekosistem, akşam sıcak ambiyans.',
@@ -178,29 +174,27 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '36×51 cm · Hasır abajurlu', price: 3850 },
-      { code: 'buyuk', label: 'Büyük', detail: 'LED ampul & hediye kartı dahil', price: 4250 },
-      { code: 'vip', label: 'VIP', detail: 'VIP kurye & bakım seti', price: 4750 },
+      { code: 'standart', label: 'Standart', detail: '36×51 cm · Hasır abajurlu', price: 9499 },
     ],
   },
   {
     id: 'cosmo-mahal-jade',
     slug: 'cosmo-mahal-jade',
-    name: 'Jade — Zümrüt Yeşili Botanik Abajur',
+    name: 'Zümrüt Yeşili Botanik Abajur — Jade',
     subtitle: 'Mini Teraryum · 29 cm · USB-C Kablosuz Dokunmatik LED',
     category: 'teraryumlar',
     shortDescription:
       'Zümrüt yeşili metalik başlığı ve mantar tıpalı cam fanusuyla canlı ekosistemi sıcak LED ışıkla aydınlatan USB-C şarjlı kablosuz mini teraryum.',
-    badge: 'Jade · USB-C',
+    badge: 'Zümrüt yeşili · USB-C',
     image: '/products/cosmo-mahal-jade/photo-1.jpg',
     images: photoList('cosmo-mahal-jade', 6),
-    imageAlt: 'Cosmo Mahal Jade Zümrüt Yeşili kablosuz şarjlı mini teraryum',
+    imageAlt: 'Zümrüt Yeşili Botanik Abajur, kablosuz şarjlı mini teraryum',
     sameDayAvailable: true,
     features: [
       'Dokunmatik güç düğmeli kablosuz sistem; USB-C kablosuyla telefon şarj eder gibi kolayca şarj edilir.',
       'Mantar tıpa içine entegre LED ünitesi ışığı doğrudan fanus içindeki bitkilere yansıtır.',
       'Canlı Fittonia, minyatür salon bitkileri, top yosunu ve doğal kuvars taşlarıyla kapalı nem döngüsü.',
-      'Zarif Metalik Zümrüt Yeşili (Jade) başlık tasarımı.',
+      'Zarif Metalik Zümrüt Yeşili başlık tasarımı.',
     ],
     dimensions: [
       'Toplam Yükseklik (Boy): 29 cm',
@@ -217,29 +211,27 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: 'Jade Yeşil · USB-C', price: 2150 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hediye kutusu & kart zarfı', price: 2390 },
-      { code: 'vip', label: 'VIP', detail: 'Özel kutu & bakım spreyi', price: 2690 },
+      { code: 'standart', label: 'Standart', detail: 'Zümrüt yeşili · USB-C', price: 3199 },
     ],
   },
   {
     id: 'cosmo-mahal-aura',
     slug: 'cosmo-mahal-aura',
-    name: 'Aura — Gold Botanik Abajur',
+    name: 'Gold Botanik Abajur — Aura',
     subtitle: 'Mini Teraryum · 29 cm · USB-C Kablosuz Dokunmatik LED',
     category: 'teraryumlar',
     shortDescription:
       'Altın (Gold) metalik abajur başlığı ve cam küre içindeki canlı minyatür ekosistemiyle sıcak bir atmosfer yaratan USB-C kablosuz teraryum lamba.',
-    badge: 'Aura · Gold',
+    badge: 'Altın · USB-C',
     image: '/products/cosmo-mahal-aura/photo-1.jpg',
     images: photoList('cosmo-mahal-aura', 8),
-    imageAlt: 'Cosmo Mahal Aura Gold kablosuz şarjlı mini teraryum',
+    imageAlt: 'Gold Botanik Abajur, kablosuz şarjlı mini teraryum',
     sameDayAvailable: true,
     features: [
       'Dokunmatik güç düğmeli kablosuz sistem; USB-C kablosuyla kolayca şarj edilir.',
       'Mantar tıpa içine entegre LED ünitesi ışığı doğrudan fanus içindeki bitkilere yansıtır.',
       'Canlı Fittonia, minyatür salon bitkileri, top yosunu ve doğal kuvars taşlarıyla kapalı nem döngüsü.',
-      'Göz alıcı Metalik Altın (Gold / Aura) başlık tasarımı.',
+      'Göz alıcı Metalik Altın (Gold) başlık tasarımı.',
     ],
     dimensions: [
       'Toplam Yükseklik (Boy): 29 cm',
@@ -256,15 +248,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: 'Aura Gold · USB-C', price: 2150 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hediye kutusu & kart zarfı', price: 2390 },
-      { code: 'vip', label: 'VIP', detail: 'Özel kutu & bakım spreyi', price: 2690 },
+      { code: 'standart', label: 'Standart', detail: 'Altın · USB-C', price: 3199 },
     ],
   },
   {
     id: 'avatar-terrarium',
     slug: 'avatar-terrarium',
-    name: 'Mahal Zen — Asılı Kokedama Teraryum',
+    name: 'Asılı Kokedama Teraryum — Mahal Zen',
     subtitle: 'Havada Süzülen Japon Kokedama · 17×35 cm',
     category: 'teraryumlar',
     shortDescription:
@@ -273,7 +263,7 @@ export const PRODUCTS: Product[] = [
     image: '/products/avatar-terrarium/photo-1.jpg',
     images: photoList('avatar-terrarium', 5),
     video: '/products/avatar-terrarium/video.mp4',
-    imageAlt: 'Avatar Terrarium havada asılı kokedama yosun toplu cam teraryum',
+    imageAlt: 'Asılı Kokedama Teraryum, havada asılı yosun toplu cam teraryum',
     sameDayAvailable: true,
     features: [
       'Havada süzülen yosun küresi: bitki, üstteki kalın mantar kapağa ince bir zincirle asılı kokedama topuna ekilidir.',
@@ -295,22 +285,21 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '17×35 cm · Kokedama fanus', price: 2490 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Sprey şişesi & hediye paketi', price: 2890 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe sunum & özel kart', price: 3290 },
+      { code: 'standart', label: 'Standart', detail: '17×35 cm · Kokedama fanus', price: 3799 },
     ],
   },
   {
     id: 'cam-orman-1-two-case',
     slug: 'cam-orman-1-two-case',
-    name: 'The Secret Forest — Ahşap Tabanlı Orman Teraryumu',
+    name: 'Cam Ev Teraryum — The Secret Garden',
     subtitle: '20×15×25 cm · Masif Ahşap Kaide & Kemerli Cam Sera',
     category: 'teraryumlar',
     shortDescription:
       'İçi yalıtımlı masif ahşap kasa ve siyah metal lehimli kemer detaylı cam sera içinde Maranta/Calathea, Fittonia ve canlı top yosunu.',
     badge: 'Kompakt Sera',
-    image: '/products/cam-orman-1-two-case/photo-1.jpg',
-    images: photoList('cam-orman-1-two-case', 6),
+    // Fotoğraf klasörünün adı ters: bu ürünün fotoğrafları cam-orman-2-case-one içinde
+    image: '/products/cam-orman-2-case-one/photo-1.jpg',
+    images: photoList('cam-orman-2-case-one', 6),
     imageAlt: 'Cam Orman 1 Two Case cam sera teraryum',
     sameDayAvailable: true,
     features: [
@@ -337,23 +326,22 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '20×15×25 cm · 3,5 L sera', price: 1950 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Bakım spreyi & hediye kutusu', price: 2350 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe paket & bakım kiti', price: 2750 },
+      { code: 'standart', label: 'Standart', detail: '20×15×25 cm · 3,5 L sera', price: 3899 },
     ],
   },
   {
     id: 'cam-orman-2-case-one',
     slug: 'cam-orman-2-case-one',
-    name: 'The Secret Garden — Cam Ev Teraryum',
+    name: 'Ahşap Tabanlı Orman Teraryum — The Secret Forest',
     subtitle: '21×21×32 cm · Üçgen Beşik Çatı Ev Formu Sera',
     category: 'teraryumlar',
     shortDescription:
       'Sivri üçgen beşik çatı (ev formu) mimarisine ve 32 cm dikey yüksekliğe sahip kare ahşap tabanlı cam sera içinde Ficus Ginseng ve tropikal orman bitkileri.',
     badge: 'Ev Formu Sera',
-    image: '/products/cam-orman-2-case-one/photo-1.jpg',
-    images: photoList('cam-orman-2-case-one', 6),
-    imageAlt: 'Cam Orman 2 Case One üçgen çatılı cam sera teraryum',
+    // Fotoğraf klasörünün adı ters: bu ürünün fotoğrafları cam-orman-1-two-case içinde
+    image: '/products/cam-orman-1-two-case/photo-1.jpg',
+    images: photoList('cam-orman-1-two-case', 6),
+    imageAlt: 'Ahşap Tabanlı Orman Teraryum, üçgen çatılı cam sera teraryum',
     sameDayAvailable: true,
     features: [
       'Klasik üçgen beşik çatı (gabled roof), tepe tutamak detayı ve su sızdırmaz iç astarlı kare masif ahşap kasa.',
@@ -379,15 +367,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '21×21×32 cm · Case One', price: 2290 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Bakım spreyi & hediye kutusu', price: 2690 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe sunum & bakım kiti', price: 3150 },
+      { code: 'standart', label: 'Standart', detail: '21×21×32 cm · Case One', price: 4199 },
     ],
   },
   {
     id: 'kirmizi-mini-antoryum',
     slug: 'kirmizi-mini-antoryum',
-    name: 'La Petite Flamme — Kubbe Antoryum',
+    name: 'Kubbe Antoryum — La Petite Flamme',
     subtitle: 'Flamingo Çiçeği · Füme Cam Kubbeli Fanus',
     category: 'teraryumlar',
     shortDescription:
@@ -420,15 +406,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '25–30 cm cam kubbe', price: 1790 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hediye kutusu & kart zarfı', price: 2190 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe sunum & bakım spreyi', price: 2590 },
+      { code: 'standart', label: 'Standart', detail: '25–30 cm cam kubbe', price: 2399 },
     ],
   },
   {
     id: 'pembe-mini-antoryum',
     slug: 'pembe-mini-antoryum',
-    name: 'Flora — Pembe Antoryum Cam Fanus',
+    name: 'Pembe Antoryum Cam Fanus — Flora',
     subtitle: 'Canlı Top Yosunlu · Füme Cam Kubbe',
     category: 'teraryumlar',
     shortDescription:
@@ -461,9 +445,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '25–30 cm cam kubbe', price: 1790 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hediye kutusu & kart zarfı', price: 2190 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe sunum & bakım spreyi', price: 2590 },
+      { code: 'standart', label: 'Standart', detail: '25–30 cm cam kubbe', price: 2399 },
     ],
   },
 
@@ -473,7 +455,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'los-mahal-masa-lambasi',
     slug: 'los-mahal-masa-lambasi',
-    name: 'Bloom & Glow — Canlı Bitkili Dekoratif Abajur',
+    name: 'Canlı Bitkili Dekoratif Abajur — Bloom & Glow',
     subtitle: 'Pilea Depressa · 3 Işık Modlu & USB-C Şarjlı',
     category: 'isikli-peri-mahal',
     shortDescription:
@@ -481,7 +463,7 @@ export const PRODUCTS: Product[] = [
     badge: '3 Işık Modu',
     image: '/products/los-mahal-masa-lambasi/photo-1.jpg',
     images: photoList('los-mahal-masa-lambasi', 8),
-    imageAlt: 'Loş Mahal abajurlu bitkili masa lambası',
+    imageAlt: 'Canlı bitkili, abajurlu masa lambası',
     sameDayAvailable: true,
     features: [
       'Sıcak beyaz, soğuk beyaz ve nötr beyaz olmak üzere 3 farklı aydınlatma ayarı.',
@@ -504,15 +486,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '26,5 cm · USB-C dahil', price: 2290 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hediye kutusu & bitki besini', price: 2690 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe hediye paketi & zarf', price: 3150 },
+      { code: 'standart', label: 'Standart', detail: '26,5 cm · USB-C dahil', price: 3199 },
     ],
   },
   {
     id: 'peri-mahal-1',
     slug: 'peri-mahal-1',
-    name: 'Momo Pearl — Işıklı Beyaz Gül & Peperomia',
+    name: 'Peri Mahal 1 — Momo Pearl',
     subtitle: 'Beyaz Saksı Peperomia & Kalp LED Beyaz Gül',
     category: 'isikli-peri-mahal',
     shortDescription:
@@ -542,15 +522,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: 'İkili set · Piller dahil', price: 1650 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hediye kutusu & özel kart', price: 1990 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe kutu & yedek pil', price: 2390 },
+      { code: 'standart', label: 'Standart', detail: 'İkili set · Piller dahil', price: 2399 },
     ],
   },
   {
     id: 'peri-mahal-2',
     slug: 'peri-mahal-2',
-    name: 'Momo Pearl II — Işıklı Beyaz Gül & Kurdele Çiçeği',
+    name: 'Peri Mahal 2 — Momo Pearl II',
     subtitle: 'Beyaz Saksı Kurdele Çiçeği & Kalp LED Beyaz Gül',
     category: 'isikli-peri-mahal',
     shortDescription:
@@ -585,15 +563,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: 'İkili set · Piller dahil', price: 1650 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hediye kutusu & özel kart', price: 1990 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe kutu & yedek pil', price: 2390 },
+      { code: 'standart', label: 'Standart', detail: 'İkili set · Piller dahil', price: 2399 },
     ],
   },
   {
     id: 'peri-mahal-3',
     slug: 'peri-mahal-3',
-    name: 'Momo Peach — Pembe LED Gül & Bordo Peperomia',
+    name: 'Peri Mahal 3 — Momo Peach',
     subtitle: 'Bordo Saksı Peperomia & Pembe Kalp LED Beyaz Gül',
     category: 'isikli-peri-mahal',
     shortDescription:
@@ -628,15 +604,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: 'Bordo saksı · Pembe LED', price: 1690 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hediye kutusu & özel kart', price: 2050 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe kutu & yedek pil', price: 2450 },
+      { code: 'standart', label: 'Standart', detail: 'Bordo saksı · Pembe LED', price: 2399 },
     ],
   },
   {
     id: 'peri-mahal-4',
     slug: 'peri-mahal-4',
-    name: 'Momo Blush — Kalp LED Pembe Gül & Kurdele Çiçeği',
+    name: 'Peri Mahal 4 — Momo Blush',
     subtitle: 'Bordo Saksı Kurdele Çiçeği & Kalp LED Pembe Gül',
     category: 'isikli-peri-mahal',
     shortDescription:
@@ -672,9 +646,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: 'Bordo saksı · Pembe gül', price: 1690 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hediye kutusu & özel kart', price: 2050 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe kutu & yedek pil', price: 2450 },
+      { code: 'standart', label: 'Standart', detail: 'Bordo saksı · Pembe gül', price: 2399 },
     ],
   },
 
@@ -684,7 +656,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'ginseng-bonsai-yesil',
     slug: 'ginseng-bonsai-yesil',
-    name: 'Giacometti — Ginseng Ficus Bonsai',
+    name: 'Ginseng Ficus — Giacometti',
     subtitle: 'Altın Pirinç Simli Koyu Yeşil Kare Seramik Saksı',
     category: 'bonsai-agaclar',
     shortDescription:
@@ -721,15 +693,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '25–30 cm · Yeşil kare saksı', price: 1690 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Sıvı bonsai besini dahil', price: 2090 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe kutu & bakım seti', price: 2590 },
+      { code: 'standart', label: 'Standart', detail: '25–30 cm · Yeşil kare saksı', price: 2399 },
     ],
   },
   {
     id: 'ginseng-bonsai-antrasit',
     slug: 'ginseng-bonsai-antrasit',
-    name: 'Rodin — Heykelsi Ginseng Bonsai',
+    name: 'Heykelsi Bonsai — Rodin',
     subtitle: 'Altın Bronz Eskitme Siyah-Antrasit Kare Saksı · Kemerli Gövde',
     category: 'bonsai-agaclar',
     shortDescription:
@@ -765,15 +735,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '22–26 cm · Antrasit saksı', price: 1790 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Sıvı bonsai besini dahil', price: 2190 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe kutu & bakım seti', price: 2690 },
+      { code: 'standart', label: 'Standart', detail: '22–26 cm · Antrasit saksı', price: 2399 },
     ],
   },
   {
     id: 'minyatur-zeytin-agaci',
     slug: 'minyatur-zeytin-agaci',
-    name: 'Olea — Dekoratif Saksıda Zeytin Ağacı',
+    name: 'Dekoratif Saksıda Zeytin Ağacı — Olea',
     subtitle: 'Olea europaea · Benekli Silindir Saksı',
     category: 'bonsai-agaclar',
     shortDescription:
@@ -806,15 +774,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '35–42 cm · Benekli saksı', price: 1590 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Bitki besini & hediye kutusu', price: 1990 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe sunum & özel kart', price: 2490 },
+      { code: 'standart', label: 'Standart', detail: '35–42 cm · Benekli saksı', price: 1899 },
     ],
   },
   {
     id: 'bodur-limon-agaci',
     slug: 'bodur-limon-agaci',
-    name: 'Capri — Minyatür Limon Ağacı',
+    name: 'Minyatür Limon Ağacı — Capri',
     subtitle: 'Citrus limon · Kafes Destekli & Gerçek Meyveli',
     category: 'bonsai-agaclar',
     shortDescription:
@@ -850,9 +816,7 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '45–55 cm · Kafesli fidan', price: 1890 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Narenciye besini dahil', price: 2290 },
-      { code: 'vip', label: 'VIP', detail: 'Seramik dış saksı & kurdele', price: 2890 },
+      { code: 'standart', label: 'Standart', detail: '45–55 cm · Kafesli fidan', price: 3499 },
     ],
   },
 
@@ -862,7 +826,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'mor-vanda-orkide',
     slug: 'mor-vanda-orkide',
-    name: 'İstanbul — Mor Vanda Orkide',
+    name: 'Mor Vanda Orkide',
     subtitle: 'Vanda Champagne Blue · Ayaklı Konik Cam Vazo',
     category: 'cam-vazo-ozel-bitkiler',
     shortDescription:
@@ -897,15 +861,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '55–65 cm · Konik cam vazo', price: 3250 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Orkide besini & bakım kartı', price: 3750 },
-      { code: 'vip', label: 'VIP', detail: 'Çift dallı seçkin & VIP teslim', price: 4650 },
+      { code: 'standart', label: 'Standart', detail: '55–65 cm · Konik cam vazo', price: 4799 },
     ],
   },
   {
     id: 'ates-kirazi-mercan-meyvesi',
     slug: 'ates-kirazi-mercan-meyvesi',
-    name: 'Morello — Kırmızı Meyveli Ardisia',
+    name: 'Kırmızı Meyveli Ardisia — Morello',
     subtitle: 'Ardisia crenata · Bordo Seramik Saksı',
     category: 'cam-vazo-ozel-bitkiler',
     shortDescription:
@@ -941,15 +903,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '35–45 cm · Bordo seramik', price: 1550 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hediye kutusu & bitki besini', price: 1950 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe sunum & özel kart', price: 2450 },
+      { code: 'standart', label: 'Standart', detail: '35–45 cm · Bordo seramik', price: 1999 },
     ],
   },
   {
     id: 'cam-vazoda-kirmizi-antoryum',
     slug: 'cam-vazoda-kirmizi-antoryum',
-    name: 'La Flamme — Cam Vazoda Kırmızı Antoryum',
+    name: 'Cam Vazoda Kırmızı Antoryum — La Flamme',
     subtitle: 'Su Kültürü / Aqua Anthurium · Silindir Cam Vazo',
     category: 'cam-vazo-ozel-bitkiler',
     shortDescription:
@@ -985,15 +945,13 @@ export const PRODUCTS: Product[] = [
       },
     ],
     variants: [
-      { code: 'standart', label: 'Standart', detail: '45–55 cm · Silindir vazo', price: 1950 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hidroponik besin & kart zarfı', price: 2350 },
-      { code: 'vip', label: 'VIP', detail: 'XL dolgun form & deluxe sunum', price: 2890 },
+      { code: 'standart', label: 'Standart', detail: '45–55 cm · Silindir vazo', price: 2399 },
     ],
   },
   {
     id: 'cam-vazoda-pembe-antoryum',
     slug: 'cam-vazoda-pembe-antoryum',
-    name: 'La Flamme Rose — Eğik Cam Vazoda Pembe Antoryum',
+    name: 'Cam Vazoda Pembe Antoryum — La Flamme Rose',
     subtitle: 'Su Kültürü / Aqua Anthurium · Asimetrik Cam Vazo',
     category: 'cam-vazo-ozel-bitkiler',
     shortDescription:
@@ -1030,8 +988,6 @@ export const PRODUCTS: Product[] = [
     ],
     variants: [
       { code: 'standart', label: 'Standart', detail: '45–55 cm · Eğik kesim vazo', price: 1990 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hidroponik besin & kart zarfı', price: 2390 },
-      { code: 'vip', label: 'VIP', detail: 'XL dolgun form & deluxe sunum', price: 2950 },
     ],
   },
 ];

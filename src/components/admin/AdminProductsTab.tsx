@@ -42,8 +42,6 @@ function createEmptyProduct(): Product {
     sameDayAvailable: true,
     variants: [
       { code: 'standart', label: 'Standart', detail: 'Standart sunum', price: 1500 },
-      { code: 'buyuk', label: 'Büyük', detail: 'Hediye kutusu dahil', price: 1950 },
-      { code: 'vip', label: 'VIP', detail: 'Deluxe sunum', price: 2450 },
     ],
   };
 }
@@ -301,7 +299,8 @@ export function AdminProductsTab() {
                   {product.shortDescription}
                 </p>
                 <p className="tabular-nums mt-1 text-xs font-bold text-[#234233]">
-                  {formatCurrency(minPrice)}’den başlayan fiyatlarla
+                  {formatCurrency(minPrice)}
+                  {product.variants.length > 1 && '’den başlayan fiyatlarla'}
                 </p>
               </div>
 
@@ -557,10 +556,23 @@ export function AdminProductsTab() {
               {/* Varyant ve Fiyatlar */}
               <div className="space-y-2.5 rounded-2xl border border-[#E8E2D9] bg-white p-4">
                 <h4 className="text-xs font-bold tracking-wider text-[#234233] uppercase">
-                  Seçenekler & Fiyatlandırma (₺)
+                  {editing.variants.length > 1 ? 'Seçenekler & Fiyatlandırma (₺)' : 'Fiyat (₺)'}
                 </h4>
                 <div className="space-y-2">
-                  {editing.variants.map((variant, idx) => (
+                  {editing.variants.length === 1 && (
+                    <input
+                      type="number"
+                      min={0}
+                      value={editing.variants[0].price}
+                      onChange={(e) =>
+                        handleVariantChange(0, 'price', Number(e.target.value) || 0)
+                      }
+                      aria-label="Fiyat (₺)"
+                      placeholder="Fiyat"
+                      className="tabular-nums w-full rounded-lg border border-[#DDD6CA] bg-white px-2.5 py-1.5 text-xs font-bold"
+                    />
+                  )}
+                  {editing.variants.length > 1 && editing.variants.map((variant, idx) => (
                     <div
                       key={variant.code}
                       className="grid grid-cols-12 gap-2 rounded-xl bg-[#FAF8F5] p-2.5"
